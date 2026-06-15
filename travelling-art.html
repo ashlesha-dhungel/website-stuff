@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Aadi | Travelling Art</title>
+    <!-- Fonts & Styles -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #fefcf8;
+            color: #1c1a17;
+            line-height: 1.5;
+        }
+
+        /* ===== NAVIGATION (matching index style) ===== */
+        .navbar {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: #fefcf8;
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+            padding: 0.75rem 0;
+        }
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .logo a {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.6rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            text-decoration: none;
+            color: #1c1a17;
+        }
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+        }
+        .nav-links a {
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: #5a5750;
+            transition: color 0.2s;
+        }
+        .nav-links a:hover, .nav-links a.active {
+            color: #b85c2a;
+        }
+        .menu-toggle {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+        }
+        @media (max-width: 768px) {
+            .nav-links {
+                position: fixed;
+                top: 70px;
+                left: -100%;
+                width: 100%;
+                height: calc(100vh - 70px);
+                background: #fefcf8;
+                flex-direction: column;
+                align-items: center;
+                padding-top: 3rem;
+                transition: 0.3s ease;
+                gap: 2rem;
+            }
+            .nav-links.active {
+                left: 0;
+            }
+            .menu-toggle {
+                display: flex;
+            }
+            .menu-toggle span {
+                width: 25px;
+                height: 2px;
+                background: #1c1a17;
+                margin: 4px 0;
+                transition: 0.2s;
+            }
+        }
+
+        /* ===== HERO SECTION (travel art hero) ===== */
+        .travel-hero {
+            position: relative;
+            background: linear-gradient(135deg, #e8e0d2 0%, #f2ede4 100%);
+            padding: 5rem 2rem 4rem;
+            text-align: center;
+            overflow: hidden;
+        }
+        .travel-hero:before {
+            content: "✧";
+            font-size: 280px;
+            opacity: 0.08;
+            position: absolute;
+            bottom: -40px;
+            right: -20px;
+            font-family: serif;
+            pointer-events: none;
+        }
+        .hero-container {
+            max-width: 900px;
+            margin: 0 auto;
+            position: relative;
+        }
+        .eyebrow {
+            font-size: 0.8rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: #b85c2a;
+            font-weight: 500;
+            margin-bottom: 1rem;
+        }
+        .travel-hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(3rem, 8vw, 5.2rem);
+            font-weight: 600;
+            line-height: 1.1;
+            color: #1c1a17;
+            margin-bottom: 1.2rem;
+        }
+        .travel-hero h1 em {
+            font-style: italic;
+            color: #b85c2a;
+            font-weight: 500;
+        }
+        .travel-hero p {
+            font-size: 1.15rem;
+            color: #5a5750;
+            max-width: 550px;
+            margin: 0 auto 2rem;
+            line-height: 1.6;
+        }
+        .header-rule {
+            width: 60px;
+            height: 2px;
+            background: #b85c2a;
+            margin: 1.8rem auto 0;
+        }
+
+        /* ===== TIMELINE SECTION ===== */
+        .timeline-section {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 4rem 2rem 6rem;
+        }
+        .timeline {
+            position: relative;
+            padding-left: 2.8rem;
+        }
+        .timeline:before {
+            content: '';
+            position: absolute;
+            left: 1.1rem;
+            top: 0.8rem;
+            bottom: 2rem;
+            width: 1px;
+            background: #ddd6cc;
+        }
+        .entry {
+            position: relative;
+            margin-bottom: 4rem;
+            animation: fadeUp 0.6s cubic-bezier(0.2, 0.9, 0.4, 1.1) both;
+        }
+        .entry:nth-child(1) { animation-delay: 0.05s; }
+        .entry:nth-child(2) { animation-delay: 0.15s; }
+        .entry:nth-child(3) { animation-delay: 0.25s; }
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .entry-dot {
+            position: absolute;
+            left: -2.8rem;
+            top: 0.5rem;
+            width: 1.1rem;
+            height: 1.1rem;
+            background: #fefcf8;
+            border: 2px solid #cfc6b8;
+            border-radius: 50%;
+            transition: all 0.2s;
+            z-index: 2;
+        }
+        .entry.open .entry-dot {
+            background: #b85c2a;
+            border-color: #b85c2a;
+            box-shadow: 0 0 0 3px rgba(184,92,42,0.2);
+        }
+        .entry-month {
+            font-size: 0.7rem;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: #9a9590;
+            font-weight: 500;
+            margin-bottom: 0.3rem;
+        }
+        .entry-location {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            font-weight: 600;
+            color: #1c1a17;
+            margin-bottom: 1rem;
+            letter-spacing: -0.01em;
+        }
+        /* painting card */
+        .painting-card {
+            background: #fff;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.02), 0 2px 4px rgba(0,0,0,0.02);
+            border: 1px solid #ece4da;
+            transition: box-shadow 0.2s;
+        }
+        .painting {
+            aspect-ratio: 16 / 9;
+            background: #f3efe8;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+        .painting img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+        .painting-placeholder {
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            color: #b2aa9c;
+            text-align: center;
+            padding: 1rem;
+            font-size: 0.9rem;
+        }
+        .stamp-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.6rem;
+            background: transparent;
+            border: 1px dashed #d9cfc2;
+            border-radius: 40px;
+            padding: 0.5rem 1.2rem;
+            margin-top: 1rem;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.8rem;
+            font-weight: 500;
+            letter-spacing: 0.03em;
+            color: #5a5750;
+            cursor: pointer;
+            transition: all 0.25s ease;
+        }
+        .stamp-btn:hover {
+            border-color: #b85c2a;
+            background: #fef5ed;
+            color: #b85c2a;
+        }
+        .stamp-btn svg {
+            width: 18px;
+            height: 18px;
+        }
+        /* story panel */
+        .story-panel {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.55s cubic-bezier(0.33, 1, 0.68, 1);
+        }
+        .story-panel.open {
+            max-height: 1000px;
+        }
+        .story-inner {
+            margin-top: 1.2rem;
+            background: #fefaf5;
+            border-radius: 20px;
+            padding: 1.8rem;
+            border: 1px solid #ece2d8;
+        }
+        .story-text {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.05rem;
+            line-height: 1.7;
+            color: #3b3834;
+            margin-bottom: 1.5rem;
+        }
+        .process-label {
+            font-size: 0.7rem;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: #b85c2a;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+        .process-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 0.8rem;
+        }
+        .process-shot {
+            aspect-ratio: 1 / 1;
+            background: #ece3d9;
+            border-radius: 12px;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .process-shot img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .process-shot-placeholder {
+            font-size: 0.7rem;
+            font-style: italic;
+            color: #9b8f7e;
+            text-align: center;
+            padding: 0.3rem;
+        }
+
+        /* quote teaser (same as index style) */
+        .quote-teaser {
+            background: #f2ede4;
+            padding: 4rem 2rem;
+            text-align: center;
+            margin-top: 2rem;
+        }
+        .quote-icon {
+            font-size: 2rem;
+            color: #b85c2a;
+            margin-bottom: 0.8rem;
+        }
+        .artist-quote {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.7rem;
+            font-weight: 400;
+            max-width: 700px;
+            margin: 0 auto;
+            color: #2b2824;
+            line-height: 1.4;
+        }
+        .quote-author {
+            margin-top: 1rem;
+            font-size: 0.9rem;
+            letter-spacing: 0.05em;
+            color: #6b6256;
+        }
+
+        /* Footer */
+        .footer {
+            background: #1c1a17;
+            color: #d9d2c8;
+            padding: 3rem 2rem 1.5rem;
+        }
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .footer-content {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+        .footer-info h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.6rem;
+            margin-bottom: 0.6rem;
+            color: #fff;
+        }
+        .footer-info p {
+            font-size: 0.85rem;
+            opacity: 0.7;
+        }
+        .footer-links h4, .footer-social h4 {
+            font-size: 0.9rem;
+            letter-spacing: 0.05em;
+            margin-bottom: 1rem;
+            color: #fefcf8;
+        }
+        .footer-links ul {
+            list-style: none;
+        }
+        .footer-links li {
+            margin-bottom: 0.5rem;
+        }
+        .footer-links a {
+            text-decoration: none;
+            color: #cbc2b6;
+            font-size: 0.85rem;
+            transition: color 0.2s;
+        }
+        .footer-links a:hover {
+            color: #b85c2a;
+        }
+        .social-icons {
+            display: flex;
+            gap: 1rem;
+        }
+        .social-icon {
+            text-decoration: none;
+            background: #2f2b26;
+            width: 36px;
+            height: 36px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            color: #e0d6ca;
+            font-weight: 500;
+            transition: 0.2s;
+        }
+        .social-icon:hover {
+            background: #b85c2a;
+            color: white;
+        }
+        .footer-bottom {
+            text-align: center;
+            font-size: 0.75rem;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            opacity: 0.6;
+        }
+
+        @media (max-width: 640px) {
+            .timeline-section { padding: 2rem 1.2rem 4rem; }
+            .timeline { padding-left: 1.8rem; }
+            .entry-dot { left: -1.8rem; }
+            .entry-location { font-size: 1.5rem; }
+            .process-grid { gap: 0.5rem; }
+            .story-inner { padding: 1.2rem; }
+            .artist-quote { font-size: 1.3rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation (same as index.html style) -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <a href="#">A for Aadi</a>
+            </div>
+            <ul class="nav-links">
+                <li><a href="/index.html">Home</a></li>
+                <li><a href="/collections.html">Collections</a></li>
+                <li><a href="/story.html">Story</a></li>
+                <li><a href="/travelling-art.html" class="active">Art for Tourism</a></li>
+                <li><a href="/contact.html">Contact</a></li>
+            </ul>
+            <div class="menu-toggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Travelling Art Hero (styled like index but with travel spirit) -->
+    <section class="travel-hero">
+        <div class="hero-container">
+            <div class="eyebrow">Ongoing journey</div>
+            <h1>Travelling <em>art</em></h1>
+            <p>Each month, I pack my easel and go. One place, one painting, one story — capturing the soul of the world through pigment and memory.</p>
+            <div class="header-rule"></div>
+        </div>
+    </section>
+
+    <!-- Timeline & Stories (Travelling art core) -->
+    <div class="timeline-section">
+        <div class="timeline" id="timelineRoot"></div>
+    </div>
+
+    <!-- Inspirational quote section to mirror index -->
+    <section class="quote-teaser">
+        <div class="quote-icon">✦</div>
+        <blockquote class="artist-quote">
+            I don't paint what I see. I paint what followed me home.
+        </blockquote>
+        <p class="quote-author">— A for Aadi</p>
+    </section>
+
+    <!-- Footer (exactly from index style) -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-content">
+                <div class="footer-info">
+                    <h3>Aadi</h3>
+                    <p>Contemporary artist exploring emotion<br>and identity through visual storytelling.</p>
+                </div>
+                <div class="footer-links">
+                    <h4>Explore</h4>
+                    <ul>
+                        <li><a href="#">Collections</a></li>
+                        <li><a href="#">Artist Story</a></li>
+                        <li><a href="#">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-social">
+                    <h4>Connect</h4>
+                    <div class="social-icons">
+                        <a href="#" class="social-icon">IG</a>
+                        <a href="#" class="social-icon">FB</a>
+                        <a href="#" class="social-icon">YT</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 AADI. All rights reserved. Art speaks louder than words.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // ========= TRAVEL ART ENTRIES (Rich stories + optional placeholder images) =========
+        const entries = [
+            {
+                month: "January 2025",
+                location: "Pokhara, Nepal",
+                paintingSrc: "",   // empty means placeholder
+                paintingAlt: "Fewa Lake at dawn — sunrise over Annapurna",
+                story: "The mist came off the lake just after six. I had barely set up my easel when a fisherman rowed past, barely a silhouette. I painted fast, trying to catch the way the Annapurna range floated above the fog like it wasn't quite real. Locals gathered behind me, curious, and one woman gave me a cup of chai. Art dissolves borders. Replace this with your own memory, but for now: the stillness, the Himalayan chill, and the first brushstroke at 5:47 AM will stay with me forever.",
+                shots: [
+                    { src: "", label: "Palette at 6am" },
+                    { src: "", label: "View from the ghat" },
+                    { src: "", label: "Wet canvas, midday" }
+                ]
+            },
+            {
+                month: "February 2025",
+                location: "Varanasi, India",
+                paintingSrc: "",
+                paintingAlt: "The ghats at dusk — eternal Ganga",
+                story: "Colour is impossible to prepare for in Varanasi. Ochre, saffron, the deep brown of the Ganges. I sat above the Dashashwamedh Ghat for three evenings before I committed a single brushstroke. The smoke from the cremation, the bells, the oil lamps floating — they taught me that some paintings are not made but received. The final piece glows with the warmth of marigolds and the weight of centuries.",
+                shots: [
+                    { src: "", label: "The easel setup" },
+                    { src: "", label: "Marigold market nearby" },
+                    { src: "", label: "Final light, 5:47pm" }
+                ]
+            },
+            {
+                month: "March 2025",
+                location: "Zhangjiajie, China",
+                paintingSrc: "",
+                paintingAlt: "Pillar mountains in cloud — floating peaks",
+                story: "You think you know what the pillars look like from photographs. You don't. The scale and the silence are a different thing entirely. The cloud kept swallowing the peaks and I kept repainting the sky. The weather changed every twenty minutes — mist, rain, then golden light piercing through. I worked with a limited palette: jade greens, slate blues, and chalky whites. This painting reminds me that mystery is a form of truth.",
+                shots: [
+                    { src: "", label: "Cloud study, morning" },
+                    { src: "", label: "Palette and view" },
+                    { src: "", label: "The path up" }
+                ]
+            }
+        ];
+
+        // compass SVG icon (consistent with first design)
+        function compassSVG() {
+            return `<svg viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="11" cy="11" r="9.5" stroke="currentColor" stroke-width="1"/>
+                <circle cx="11" cy="11" r="1.5" fill="currentColor"/>
+                <path d="M11 4v2M11 16v2M4 11h2M16 11h2" stroke="currentColor" stroke-width="1" stroke-linecap="round"/>
+                <path d="M8 8l2.5 2.5M13 13l-2.5-2.5" stroke="#b85c2a" stroke-width="1.5" stroke-linecap="round"/>
+                <path d="M14 8l-2.5 2.5M8 14l2.5-2.5" stroke="currentColor" stroke-width="1" stroke-linecap="round"/>
+            </svg>`;
+        }
+
+        const timelineContainer = document.getElementById('timelineRoot');
+        if (timelineContainer) {
+            entries.forEach((entry, idx) => {
+                const entryDiv = document.createElement('div');
+                entryDiv.className = 'entry';
+                entryDiv.id = `travel-entry-${idx}`;
+
+                // Painting content: if no image src, show placeholder
+                let paintingHTML = '';
+                if (entry.paintingSrc && entry.paintingSrc.trim() !== '') {
+                    paintingHTML = `<img src="${entry.paintingSrc}" alt="${entry.paintingAlt}" />`;
+                } else {
+                    paintingHTML = `<p class="painting-placeholder">${entry.paintingAlt}<br><span style="font-size:0.7rem;">(upload your artwork)</span></p>`;
+                }
+
+                // Process shots (placeholders if empty)
+                let shotsHtml = '';
+                entry.shots.forEach(shot => {
+                    if (shot.src && shot.src.trim() !== '') {
+                        shotsHtml += `<div class="process-shot"><img src="${shot.src}" alt="${shot.label}" /></div>`;
+                    } else {
+                        shotsHtml += `<div class="process-shot"><p class="process-shot-placeholder">${shot.label}<br>✧</p></div>`;
+                    }
+                });
+
+                entryDiv.innerHTML = `
+                    <div class="entry-dot" id="dot-${idx}"></div>
+                    <p class="entry-month">${entry.month}</p>
+                    <p class="entry-location">${entry.location}</p>
+                    <div class="painting-card">
+                        <div class="painting">
+                            ${paintingHTML}
+                        </div>
+                    </div>
+                    <button class="stamp-btn" data-idx="${idx}" aria-expanded="false">
+                        ${compassSVG()}
+                        <span class="btn-label">Read the story</span>
+                    </button>
+                    <div class="story-panel" id="story-panel-${idx}">
+                        <div class="story-inner">
+                            <p class="story-text">${entry.story}</p>
+                            <p class="process-label">Process shots / field notes</p>
+                            <div class="process-grid">
+                                ${shotsHtml}
+                            </div>
+                        </div>
+                    </div>
+                `;
+
+                timelineContainer.appendChild(entryDiv);
+            });
+
+            // attach event listeners after render
+            document.querySelectorAll('.stamp-btn').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    const idxAttr = btn.getAttribute('data-idx');
+                    if (idxAttr === null) return;
+                    const idx = parseInt(idxAttr, 10);
+                    const panel = document.getElementById(`story-panel-${idx}`);
+                    const entryDiv = document.getElementById(`travel-entry-${idx}`);
+                    const labelSpan = btn.querySelector('.btn-label');
+                    const isOpen = panel.classList.contains('open');
+                    
+                    if (isOpen) {
+                        panel.classList.remove('open');
+                        entryDiv.classList.remove('open');
+                        labelSpan.textContent = 'Read the story';
+                        btn.setAttribute('aria-expanded', 'false');
+                    } else {
+                        panel.classList.add('open');
+                        entryDiv.classList.add('open');
+                        labelSpan.textContent = 'Close the story';
+                        btn.setAttribute('aria-expanded', 'true');
+                    }
+                });
+            });
+        }
+
+        // Optional mobile menu toggle (matching index's vibe)
+        const menuToggle = document.querySelector('.menu-toggle');
+        const navLinks = document.querySelector('.nav-links');
+        if (menuToggle) {
+            menuToggle.addEventListener('click', () => {
+                navLinks.classList.toggle('active');
+                menuToggle.classList.toggle('active');
+            });
+        }
+
+        // Small additional: if any painting images from external or later, no errors; for elegance 
+        // we could also add dummy images? but maintain placeholder style.
+        // For better authenticity, we preload empty fallback but keep everything working.
+        // Optional: if you want to add demo image references (just to show concept - no external unsplash forced)
+        // but I'll keep as is: but to enrich we can add decorative inline SVG if wanted, but it's already clean.
+        // Additionally I will add smooth active link style
+        const currentPageLink = document.querySelector('.nav-links a.active');
+        if(currentPageLink) currentPageLink.style.color = '#b85c2a';
+        
+        // Also making any external links consistent
+    </script>
+</body>
+</html>
